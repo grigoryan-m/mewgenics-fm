@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEWGENICS FM — кошачье радио</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sour+Gummy:wght@400..900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sky">
+  <span class="cloud c1"></span>
+  <span class="cloud c2"></span>
+  <span class="cloud c3"></span>
+</div>
+
+<header class="hero">
+  <h1 class="wordmark">MEWGENICS<span>FM</span></h1>
+  <p class="tagline">97.9 мур-волна — вещаем без остановки, мяу</p>
+</header>
+
+<main class="radio" id="radio">
+
+  <!-- уши -->
+  <span class="ear ear-left"></span>
+  <span class="ear ear-right"></span>
+  <span class="antenna"></span>
+
+  <div class="face">
+    <div class="eye eye-left"><div class="pupil"></div></div>
+    <div class="eye eye-right"><div class="pupil"></div></div>
+    <div class="nose"></div>
+    <div class="whiskers whiskers-left"><span></span><span></span><span></span></div>
+    <div class="whiskers whiskers-right"><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="screen">
+    <div class="led" id="on-air"></div>
+    <div class="ticker">
+      <span id="status-text">спит... нажми лапку, чтобы разбудить</span>
+    </div>
+  </div>
+
+  <form class="link-form" id="link-form">
+    <label for="link-input" class="visually-hidden">Ссылка на плейлист или видео YouTube</label>
+    <input
+      type="text"
+      id="link-input"
+      placeholder="вставь ссылку на плейлист или видео YouTube ✨"
+      autocomplete="off"
+    >
+    <button type="submit" class="tune-btn" title="Настроиться на волну">Настроиться</button>
+  </form>
+
+  <div class="controls">
+    <button class="paw-btn stop-btn" id="stop-btn" title="Выключить">
+      <span class="paw-icon">🐾</span>
+      <span>Выключить</span>
+    </button>
+
+    <button class="paw-btn power-btn" id="power-btn" title="Запустить радио">
+      <span class="paw-icon big">🐾</span>
+      <span>Запустить</span>
+    </button>
+
+    <button class="paw-btn next-btn" id="next-btn" title="Следующая песня">
+      <span class="paw-icon">⏭</span>
+      <span>Следующая</span>
+    </button>
+  </div>
+
+  <div class="volume-row">
+    <button class="vol-btn" id="vol-down" title="Тише">🔉 Тише</button>
+    <div class="vol-gauge">
+      <div class="vol-fill" id="volume-fill"></div>
+      <span class="vol-paws">🐾🐾🐾🐾🐾</span>
+    </div>
+    <button class="vol-btn" id="vol-up" title="Громче">🔊 Громче</button>
+    <span class="vol-value" id="volume-value">70%</span>
+  </div>
+
+  <p class="hint">Каждую песню представляет наш ведущий-кот. Жми «Следующая», если хочешь перебить его на новую композицию!</p>
+</main>
+
+<div id="yt-player" style="position:absolute; width:0; height:0; opacity:0; pointer-events:none;"></div>
+<audio id="intro-audio" preload="auto"></audio>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="app.js"></script>
+</body>
+</html>
